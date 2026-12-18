@@ -353,6 +353,8 @@ jobs:
       - name: Configure (Podfile at iOS 16)
         run: |
           flutter build ios --config-only --release --no-codesign $TRULY_OBFUSCATE --build-number=$BUILD_NUMBER || true
+          # zstandard_ios's pod (Camera) wants zstandard_native by that name.
+          bash "$GITHUB_WORKSPACE/.github/scripts/link_zstd.sh"
           if [ -f ios/Podfile ]; then
             sed -i '' -E "s/^#? *platform :ios.*/platform :ios, '16.0'/" ios/Podfile
             (cd ios && pod install --repo-update)
