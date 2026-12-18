@@ -66,12 +66,21 @@ on:
         default: false
       # Build number = this + the repo's run number. A kernel repo
       # (apple_build.ps1 -Kernel, 2026-12-18) is a new repo whose run numbers
-      # start again at 1, so it passes 2000, above every build the private
-      # repos (1000 + run) have sent to App Store Connect.
+      # start again at 1, so it passes 3000, above every build App Store
+      # Connect already has (the private repos' 1000 + run, and Codemagic's
+      # 2001 and 2002, asc_status.py, 2026-12-18).
       build_base:
         description: Added to the run number to make the build number
         type: string
         default: '1000'
+      # 'off' for the apps in apple_build.ps1's $NoSpm (Camera): Xcode's
+      # Swift package manager refuses zstandard_native's "unsafe build
+      # flags", CocoaPods takes them (Camera kernel run 1, 2026-12-18, as
+      # codemagic.yaml's __SPM__ since 2026-12-16).
+      spm:
+        description: Swift Package Manager on or off
+        type: string
+        default: 'on'
 
 env:
   FLUTTER_VERSION: '3.47.5'
@@ -286,8 +295,14 @@ jobs:
           fi
 
       - name: Packages
+        env:
+          SPM: ${{ inputs.spm }}
         run: |
-          flutter config --enable-swift-package-manager
+          if [ "$SPM" = "off" ]; then
+            flutter config --no-enable-swift-package-manager
+          else
+            flutter config --enable-swift-package-manager
+          fi
           flutter pub get
 
       - name: API key
