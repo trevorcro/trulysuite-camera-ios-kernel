@@ -246,6 +246,9 @@ jobs:
         run: |
           flutter build macos --config-only --release --no-tree-shake-icons $TRULY_OBFUSCATE \
             --build-number=$BUILD_NUMBER || true
+          # zstandard_macos's pod (Camera, CocoaPods) wants zstandard_native
+          # by that name, as the iPhone's (2026-12-21).
+          bash "$GITHUB_WORKSPACE/.github/scripts/link_zstd.sh"
           if [ -f macos/Podfile ]; then
             sed -i '' "s/^platform :osx.*/platform :osx, '12.0'/" macos/Podfile
             (cd macos && pod install --repo-update)
