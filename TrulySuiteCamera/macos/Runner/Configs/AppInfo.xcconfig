@@ -11,7 +11,7 @@ PRODUCT_NAME = Camera Magic by Truly Suite
 
 // The application's bundle identifier: the iPhone app's, so one App Store
 // record holds both (universal purchase).
-PRODUCT_BUNDLE_IDENTIFIER = com.trulysuite.camera
+PRODUCT_BUNDLE_IDENTIFIER = com.trulysuite.cameralegacy
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 Truly Suite. All rights reserved.
